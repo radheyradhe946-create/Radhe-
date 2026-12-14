@@ -127,7 +127,8 @@ document.getElementById('premiumBtn').addEventListener('click',()=>{status.textC
     const text = document.getElementById('newText').value;
     const size = Number(document.getElementById('textSize').value);
     ctx.fillStyle = document.getElementById('textColor').value;
-    ctx.font = `bold ${size}px Arial`;
+    const font = document.getElementById('fontStyle').value;
+ctx.font = `bold ${size}px "${font}"`;
     ctx.textAlign = 'center';
     ctx.fillText(text, canvas.width / 2, canvas.height / 2);
   };
