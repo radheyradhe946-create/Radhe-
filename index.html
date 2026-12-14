@@ -73,6 +73,22 @@ document.getElementById('premiumBtn').addEventListener('click',()=>{status.textC
 
   <canvas id="textCanvas" style="width:100%;margin-top:12px;border-radius:10px"></canvas>
 
+<div class="card">
+  <h3>🖌️ SONI AI Brush Tool</h3>
+
+  <label>Brush Size</label>
+  <input type="range" id="brushSize" min="5" max="100" value="25">
+
+  <label>Brush Color</label>
+  <input type="color" id="brushColor" value="#ffffff">
+
+  <div class="actions">
+    <button type="button" id="brushMode">Brush ON/OFF</button>
+    <button type="button" id="undoBrush" class="secondary">Undo</button>
+  </div>
+  <p class="small">Brush से फोटो पर पेंट कर सकते हो।</p>
+</div>
+ 
   <label>New Text</label>
   <input id="newText" type="text" placeholder="Enter new text">
 
