@@ -217,7 +217,12 @@ ctx.font = `bold ${size}px "${font}"`;
 
   <img id="aiPreview"
        style="display:none;width:100%;margin-top:12px;border-radius:12px;">
+<label>📸 अपनी फोटो अपलोड करें</label>
+<input type="file" id="aiPhoto" accept="image/*"
+style="display:block;width:100%;padding:12px;color:white;">
 
+<img id="aiPreview"
+style="display:none;width:100%;margin-top:12px;border-radius:12px;">
   <textarea id="aiPrompt"
     placeholder="जैसे: बैकग्राउंड हटा दो, शर्ट का रंग बदल दो..."
     style="width:100%;min-height:100px;margin-top:12px;padding:12px;">
