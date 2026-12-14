@@ -209,7 +209,72 @@ ctx.font = `bold ${size}px "${font}"`;
     link.click();
   };
 })();
-     </script>
+     </script><section class="card" id="aiPromptEditor">
+  <h2>✦ SONI AI Prompt Editor</h2>
+  <p>फोटो अपलोड करो और बताओ क्या एडिट करना है।</p>
+
+  <input type="file" id="aiPhoto" accept="image/*">
+
+  <img id="aiPreview"
+       style="display:none;width:100%;margin-top:12px;border-radius:12px;">
+
+  <textarea id="aiPrompt"
+    placeholder="जैसे: बैकग्राउंड हटा दो, शर्ट का रंग बदल दो..."
+    style="width:100%;min-height:100px;margin-top:12px;padding:12px;">
+  </textarea>
+
+  <button type="button" id="voiceButton">
+    🎙️ बोलकर बताएं
+  </button>
+
+  <button type="button" id="aiEditButton">
+    ✦ Apply AI Edit
+  </button>
+
+  <p id="voiceStatus">अपनी फोटो और निर्देश यहाँ दें।</p>
+</section>
+
+<script>
+const aiPhoto = document.getElementById('aiPhoto');
+const aiPreview = document.getElementById('aiPreview');
+const aiPrompt = document.getElementById('aiPrompt');
+
+aiPhoto.onchange = () => {
+  const file = aiPhoto.files[0];
+  if (!file) return;
+  aiPreview.src = URL.createObjectURL(file);
+  aiPreview.style.display = 'block';
+};
+
+document.getElementById('voiceButton').onclick = () => {
+  const Speech = window.SpeechRecognition ||
+                 window.webkitSpeechRecognition;
+
+  if (!Speech) {
+    alert('Voice typing इस ब्राउज़र में उपलब्ध नहीं है।');
+    return;
+  }
+
+  const recognition = new Speech();
+  recognition.lang = 'hi-IN';
+  recognition.onresult = (event) => {
+    aiPrompt.value += event.results[0][0].transcript;
+  };
+  recognition.start();
+};
+
+document.getElementById('aiEditButton').onclick = () => {
+  if (!aiPhoto.files.length) {
+    alert('पहले फोटो अपलोड करो।');
+    return;
+  }
+  if (!aiPrompt.value.trim()) {
+    alert('पहले एडिटिंग निर्देश लिखो या बोलो।');
+    return;
+  }
+  alert('आपका निर्देश तैयार है। असली AI Editing Engine अभी जोड़ना बाकी है।');
+};
+</script>
  
 </body></html>
 
