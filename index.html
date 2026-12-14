@@ -58,6 +58,12 @@ document.getElementById('autoBtn').addEventListener('click',()=>{if(!originalIma
 document.getElementById('downloadBtn').addEventListener('click',()=>{if(!originalImage){status.textContent='Please upload a photo first.';return;}const maxSide=3000,scale=Math.min(1,maxSide/Math.max(originalImage.naturalWidth,originalImage.naturalHeight));const canvas=document.createElement('canvas');canvas.width=Math.round(originalImage.naturalWidth*scale);canvas.height=Math.round(originalImage.naturalHeight*scale);const ctx=canvas.getContext('2d');ctx.filter=preview.style.filter||'none';ctx.drawImage(originalImage,0,0,canvas.width,canvas.height);canvas.toBlob(blob=>{if(!blob){status.textContent='Could not create the edited image.';return;}const link=document.createElement('a'),url=URL.createObjectURL(blob);link.href=url;link.download='SONI-AI-Edited.jpg';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);status.textContent='Your edited photo has been saved/downloaded.';},'image/jpeg',.94);});
 document.getElementById('premiumBtn').addEventListener('click',()=>{status.textContent='Premium membership is not active yet. No payment is being taken.';});
 })();
-</script>
+</script><section class="card">
+  <h3>✦ SONI AI Advanced Editor</h3>
+  <p>Open advanced photo editing tools.</p>
+  <button onclick="window.open('https://www.photopea.com/','_blank')">
+    Open Photopea Editor
+  </button>
+</section>
 </body></html>
 
