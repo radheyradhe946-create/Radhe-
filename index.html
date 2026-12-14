@@ -65,5 +65,73 @@ document.getElementById('premiumBtn').addEventListener('click',()=>{status.textC
     Open Photopea Editor
   </button>
 </section>
+<section class="card" id="textReplacement">
+  <h3>✦ SONI AI Text Editor</h3>
+  <p>Upload a photo and add or replace text.</p>
+
+  <input type="file" id="textPhoto" accept="image/*" style="display:block">
+
+  <canvas id="textCanvas" style="width:100%;margin-top:12px;border-radius:10px"></canvas>
+
+  <label>New Text</label>
+  <input id="newText" type="text" placeholder="Enter new text">
+
+  <label>Text Color</label>
+  <input id="textColor" type="color" value="#ffffff">
+
+  <label>Text Size</label>
+  <input id="textSize" type="range" min="12" max="100" value="40">
+
+  <button type="button" id="addTextButton">Add Text</button>
+  <button type="button" id="saveTextButton">Download Photo</button>
+</section>
+
+<script>
+(() => {
+  const file = document.getElementById('textPhoto');
+  const canvas = document.getElementById('textCanvas');
+  const ctx = canvas.getContext('2d');
+  let img = new Image();
+
+  file.addEventListener('change', e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    const url = URL.createObjectURL(f);
+    img.onload = () => {
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      ctx.drawImage(img, 0, 0);
+      URL.revokeObjectURL(url);
+    };
+    img.src = url;
+  });
+
+  document.getElementById('addTextButton').onclick = () => {
+    if (!img.complete || !img.naturalWidth) {
+      alert('Please upload a photo first.');
+      return;
+    }
+    ctx.drawImage(img, 0, 0);
+    const text = document.getElementById('newText').value;
+    const size = Number(document.getElementById('textSize').value);
+    ctx.fillStyle = document.getElementById('textColor').value;
+    ctx.font = `bold ${size}px Arial`;
+    ctx.textAlign = 'center';
+    ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+  };
+
+  document.getElementById('saveTextButton').onclick = () => {
+    if (!canvas.width) {
+      alert('Upload a photo first.');
+      return;
+    }
+    const link = document.createElement('a');
+    link.download = 'SONI-AI-Text-Edit.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  };
+})();
+     </script>
+ 
 </body></html>
 
