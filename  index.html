@@ -1,62 +1,69 @@
-
+ 
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SONI AI</title>
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;background:#080808;color:white;
- font-family:Arial,sans-serif;
+ font-family:Arial,sans-serif
 }
 header{
- padding:25px 18px;
- border-bottom:1px solid #292319;
+ padding:22px 18px;border-bottom:1px solid #383024;
+ display:flex;justify-content:space-between;align-items:center
 }
-.logo{color:#e9bd58;font-size:30px;font-weight:bold}
-.sub{color:#aaa;font-size:13px;margin-top:6px}
-main{padding:20px}
+.logo{font-size:29px;font-weight:bold;color:#e9bd58}
+.sub{font-size:11px;color:#aaa;letter-spacing:3px}
+main{padding:16px;max-width:650px;margin:auto}
 h2{color:#e9bd58}
-.upload{
- border:2px dashed #b18a3d;
- border-radius:18px;padding:35px 15px;
- text-align:center;margin-top:20px;
-}
-input[type=file]{width:100%;margin-top:20px}
-.preview{
- width:100%;max-height:380px;
- object-fit:contain;margin-top:20px;
- border-radius:12px;display:none;
-}
-.controls{margin-top:25px}
-label{display:block;margin:18px 0 8px}
-input[type=range]{width:100%;accent-color:#e9bd58}
-button{
- background:#d6ad54;color:#111;
- border:0;padding:14px 20px;
- border-radius:10px;font-weight:bold;
- margin:8px 5px 8px 0;
-}
-.secondary{background:#292929;color:#fff}
 .card{
- background:#171717;border:1px solid #44351c;
- padding:18px;border-radius:15px;margin-top:20px
+ background:#171717;border:1px solid #443823;
+ border-radius:15px;padding:17px;margin:16px 0
 }
-footer{text-align:center;color:#777;padding:25px}
+.upload{
+ border:2px dashed #b18a3d;border-radius:15px;
+ padding:25px;text-align:center
+}
+button{
+ background:#e9bd58;color:#111;border:0;
+ border-radius:9px;padding:13px 17px;
+ font-weight:bold;margin:5px;cursor:pointer
+}
+.secondary{background:#292929;color:white;border:1px solid #555}
+input[type=file]{width:100%;margin-top:15px}
+.preview{
+ width:100%;max-height:400px;object-fit:contain;
+ margin-top:15px;border-radius:10px;display:none
+}
+label{display:block;margin:17px 0 7px}
+input[type=range]{width:100%;accent-color:#e9bd58}
+input[type=text]{
+ width:100%;padding:12px;background:#292929;
+ color:white;border:1px solid #66502d;border-radius:8px
+}
+canvas{display:none}
+.gold{color:#e9bd58}
+footer{text-align:center;color:#777;padding:25px;font-size:12px}
 </style>
 </head>
 <body>
+
 <header>
- <div class="logo">✦ SONI AI</div>
- <div class="sub">AI PHOTO EDITING STUDIO</div>
+ <div>
+  <div class="logo">✦ SONI AI</div>
+  <div class="sub">AI PHOTO EDITING STUDIO</div>
+ </div>
+ <div class="gold">FREE + PRO</div>
 </header>
+
 <main>
  <h2>Welcome to SONI AI</h2>
- <p>Make your photos look amazing.</p>
+ <p>Your creative photo editing studio.</p>
 
- <div class="upload">
+ <div class="card upload">
   <h3>Upload Your Photo</h3>
   <p>Select a photo to start editing</p>
   <input type="file" id="photo" accept="image/*">
@@ -64,28 +71,47 @@ footer{text-align:center;color:#777;padding:25px}
  </div>
 
  <div class="card">
-  <h3>Photo Editing Tools</h3>
-  <div class="controls">
-   <label>Brightness</label>
-   <input type="range" id="brightness" min="50" max="200" value="100">
-   <label>Contrast</label>
-   <input type="range" id="contrast" min="50" max="200" value="100">
-   <label>Saturation</label>
-   <input type="range" id="saturation" min="0" max="200" value="100">
-  </div>
-  <button onclick="resetPhoto()" class="secondary">Reset</button>
-  <button onclick="downloadPhoto()">Download Photo</button>
+  <h3 class="gold">✦ Photo Editing Tools</h3>
+
+  <label>Brightness</label>
+  <input type="range" id="brightness" min="50" max="200" value="100">
+
+  <label>Contrast</label>
+  <input type="range" id="contrast" min="50" max="200" value="100">
+
+  <label>Saturation</label>
+  <input type="range" id="saturation" min="0" max="200" value="100">
+
+  <label>Photo Text</label>
+  <input type="text" id="photoText" placeholder="Write your text here">
+
+  <button onclick="update()">Apply Changes</button>
+  <button class="secondary" onclick="resetPhoto()">Reset</button>
+  <button onclick="downloadPhoto()">Download HD Photo</button>
  </div>
 
  <div class="card">
-  <h3>✦ Premium Studio</h3>
-  <p>More advanced editing features coming soon.</p>
-  <button class="secondary" onclick="alert('Premium features coming soon!')">
+  <h3 class="gold">✦ AI Studio</h3>
+  <p>More AI editing features are coming soon.</p>
+  <p>• AI Photo Enhancer</p>
+  <p>• Background Remover</p>
+  <p>• Background Changer</p>
+  <p>• Smart Text Editing</p>
+  <p>• Face Enhancement</p>
+ </div>
+
+ <div class="card">
+  <h3 class="gold">✦ Premium Studio</h3>
+  <p>Unlock advanced editing features.</p>
+  <button class="secondary" onclick="alert('Premium plans coming soon!')">
    Explore Premium
   </button>
  </div>
 </main>
-<footer>© 2026 SONI AI • Made with creativity</footer>
+
+<canvas id="canvas"></canvas>
+
+<footer>© 2026 SONI AI • Created with creativity</footer>
 
 <script>
 let img=document.getElementById('preview');
@@ -94,38 +120,65 @@ let photo=document.getElementById('photo');
 photo.onchange=function(){
  let file=this.files[0];
  if(!file)return;
- img.src=URL.createObjectURL(file);
- img.style.display='block';
- update();
+ if(!file.type.startsWith('image/')){
+  alert('Please select an image');
+  return;
+ }
+ let reader=new FileReader();
+ reader.onload=function(e){
+  img.src=e.target.result;
+  img.style.display='block';
+  update();
+ };
+ reader.readAsDataURL(file);
 };
 
 function update(){
+ if(!img.src)return;
  img.style.filter=
- `brightness(${brightness.value}%) contrast(${contrast.value}%) saturate(${saturation.value}%)`;
+ `brightness(${brightness.value}%)
+ contrast(${contrast.value}%)
+ saturate(${saturation.value}%)`;
 }
-
-['brightness','contrast','saturation'].forEach(id=>{
- document.getElementById(id).oninput=update;
-});
 
 function resetPhoto(){
  brightness.value=100;
  contrast.value=100;
  saturation.value=100;
+ photoText.value='';
  update();
 }
 
+['brightness','contrast','saturation'].forEach(id=>{
+ document.getElementById(id).addEventListener('input',update);
+});
+
 function downloadPhoto(){
- if(!img.src || img.style.display==='none'){
+ if(!img.src || !img.complete || !img.naturalWidth){
   alert('Please upload a photo first!');
   return;
  }
- let canvas=document.createElement('canvas');
+ let canvas=document.getElementById('canvas');
  let ctx=canvas.getContext('2d');
  canvas.width=img.naturalWidth;
  canvas.height=img.naturalHeight;
- ctx.filter=img.style.filter;
+
+ ctx.filter=img.style.filter || 'none';
  ctx.drawImage(img,0,0);
+ ctx.filter='none';
+
+ let text=photoText.value.trim();
+ if(text){
+  let size=Math.max(24,canvas.width/18);
+  ctx.font='bold '+size+'px Arial';
+  ctx.textAlign='center';
+  ctx.lineWidth=3;
+  ctx.strokeStyle='black';
+  ctx.fillStyle='#e9bd58';
+  ctx.strokeText(text,canvas.width/2,canvas.height-40);
+  ctx.fillText(text,canvas.width/2,canvas.height-40);
+ }
+
  let a=document.createElement('a');
  a.download='SONI-AI-Edited.jpg';
  a.href=canvas.toDataURL('image/jpeg',0.95);
