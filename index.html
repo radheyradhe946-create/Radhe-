@@ -113,6 +113,55 @@ document.getElementById('premiumBtn').addEventListener('click',()=>{status.textC
   <button type="button" id="addTextButton">Add Text</button>
   <button type="button" id="saveTextButton">Download Photo</button>
 </section>
+const brushCanvas = document.getElementById('textCanvas');
+let brushActive = false;
+let drawing = false;
+let brushHistory = [];
+
+document.getElementById('brushMode').onclick = () => {
+  brushActive = !brushActive;
+  alert(brushActive ? 'Brush ON' : 'Brush OFF');
+};
+
+brushCanvas.addEventListener('pointerdown', e => {
+  if (!brushActive) return;
+  drawing = true;
+  brushHistory.push(brushCanvas.toDataURL());
+  brushCanvas.setPointerCapture(e.pointerId);
+  drawBrush(e);
+});
+
+brushCanvas.addEventListener('pointermove', e => {
+  if (drawing && brushActive) drawBrush(e);
+});
+
+brushCanvas.addEventListener('pointerup', () => drawing = false);
+brushCanvas.addEventListener('pointercancel', () => drawing = false);
+
+function drawBrush(e) {
+  const rect = brushCanvas.getBoundingClientRect();
+  const x = (e.clientX - rect.left) * brushCanvas.width / rect.width;
+  const y = (e.clientY - rect.top) * brushCanvas.height / rect.height;
+
+  const ctx = brushCanvas.getContext('2d');
+  ctx.fillStyle = document.getElementById('brushColor').value;
+  ctx.beginPath();
+  ctx.arc(x, y, Number(document.getElementById('brushSize').value) / 2, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+document.getElementById('undoBrush').onclick = () => {
+  const previous = brushHistory.pop();
+  if (!previous) return;
+  const image = new Image();
+  image.onload = () => {
+    const ctx = brushCanvas.getContext('2d');
+    ctx.clearRect(0, 0, brushCanvas.width, brushCanvas.height);
+    ctx.drawImage(image, 0, 0);
+  };
+  image.src = previous;
+};
+ 
 
 <script>
 (() => {
