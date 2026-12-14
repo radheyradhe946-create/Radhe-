@@ -274,6 +274,29 @@ document.getElementById('aiEditButton').onclick = () => {
   }
   alert('आपका निर्देश तैयार है। असली AI Editing Engine अभी जोड़ना बाकी है।');
 };
+</script><div class="card">
+  <h3>📸 Upload Your Photo</h3>
+  <input
+    type="file"
+    id="aiPhoto"
+    accept="image/*"
+    style="display:block;width:100%;padding:12px;color:white;"
+  >
+  <img
+    id="aiPreview"
+    style="display:none;width:100%;margin-top:12px;border-radius:12px;"
+  >
+</div>
+
+<script>
+document.getElementById('aiPhoto').onchange = function() {
+  const file = this.files[0];
+  if (!file) return;
+
+  const preview = document.getElementById('aiPreview');
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = 'block';
+};
 </script>
  
 </body></html>
