@@ -393,6 +393,58 @@ async function askSoni() {
   });
 })();
 </script>
+<section style="background:#171717;color:white;padding:18px;border:1px solid #e9bd58;border-radius:15px;margin:15px">
+  <h2 style="color:#e9bd58">✨ SONI AI CHAT</h2>
+  <p>SONI AI से कुछ भी पूछें।</p>
+
+  <textarea id="soniChatInput"
+    placeholder="यहाँ अपना सवाल लिखें..."
+    style="width:100%;height:100px;padding:12px;border-radius:10px"></textarea>
+
+  <button onclick="sendSoniChat()"
+    style="background:#e9bd58;padding:12px;border:0;border-radius:8px;width:100%;margin-top:10px">
+    Send Message
+  </button>
+
+  <div id="soniChatReply"
+    style="margin-top:15px;padding:12px;background:#080808;border-radius:10px">
+    SONI AI Ready...
+  </div>
+</section>
+
+<script>
+async function sendSoniChat() {
+  const input = document.getElementById("soniChatInput");
+  const reply = document.getElementById("soniChatReply");
+  const prompt = input.value.trim();
+
+  if (!prompt) {
+    reply.innerText = "Please enter your message.";
+    return;
+  }
+
+  reply.innerText = "SONI AI सोच रहा है...";
+
+  try {
+    const response = await fetch(
+      "https://soni-ai-api.radheyradhe946.workers.dev",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ prompt: prompt })
+      }
+    );
+
+    const data = await response.json();
+    reply.innerText = data.result || data.response || data.error || "कोई जवाब नहीं मिला।";
+
+  } catch (error) {
+    reply.innerText = "Connection error. Please try again.";
+  }
+}
+</script>
 
 </body></html>
 
