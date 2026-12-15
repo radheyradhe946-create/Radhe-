@@ -297,16 +297,16 @@ async function askSoni() {
 
   try {
     const response = await fetch(
-      "https://soni-ai-api.radheyradhe946.workers.dev",
+      "https://soni-ai-api.radheyradhe946.workers.dev/chat",
       {
         method: "POST",
         headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({prompt})
+        body: JSON.stringify({message: prompt})
       }
     );
 
     const data = await response.json();
-    output.textContent = data.result || data.error || "No response";
+    output.textContent = data.reply || data.error || "No response";
 
   } catch (error) {
     output.textContent = "Connection error. Please try again.";
